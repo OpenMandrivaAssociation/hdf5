@@ -131,7 +131,9 @@ find . -name '*.[ch]' -o -name '*.f90' -exec chmod -x {} +
 # 2.x is CMake only. Autotools were removed. ROS3 wants aws-c-s3,
 # which is not packaged, so that VFD stays off. Szip stays off.
 # Parallel stays off, matching the previous cooker build.
+# %cmake does not pass a generator. The cooker build root has no make.
 %cmake \
+	-G Ninja \
 	-DHDF5_BUILD_CPP_LIB=ON \
 	-DHDF5_BUILD_FORTRAN=ON \
 	-DHDF5_BUILD_HL_LIB=ON \
